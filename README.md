@@ -87,7 +87,8 @@ cal.html
 ## OUTPUT
 <img width="1600" height="900" alt="WhatsApp Image 2026-12-08 at 10 13 20 (1)" src="https://github.com/user-attachments/assets/ea3b02c9-b9dc-425b-89ac-29bd7ccc9d4d" />
 
-![alt text](<Screenshot (27).png>)
+<img width="1920" height="1080" alt="Screenshot (27)" src="https://github.com/user-attachments/assets/ccd1dfaf-5c79-44c0-9fd7-763477b4a94e" />
+
 
 
 ## RESULT
