@@ -1,5 +1,5 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
+## Date: 20-11-2026
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -18,15 +18,78 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+.....
+urls.py
+from django.contrib import admin
+from django.urls import path
+from myapp import views
 
+urlpatterns=[
+    path('admin/', admin.site.urls),
+    path('',views.calculate_churn_rate,name='calculate_churn_rate'),
+]
+
+views.py
+from django.shortcuts import render
+
+def calculate_churn_rate(request):
+    context = {}
+    
+    if request.method == "POST":
+        initial_str = request.POST.get("Initialcust", "0")
+        present_str = request.POST.get("Presentcust", "0")
+        
+        Initialcust = int(initial_str) if initial_str else 0
+        Presentcust = int(present_str) if present_str else 0
+        
+        if Initialcust > 0:
+            churn_rate = ((Initialcust - Presentcust) / Initialcust) * 100
+        else:
+            churn_rate = 0
+            
+        # This will output the calculated value directly in your terminal
+        print("Calculated Churn Rate:", round(churn_rate, 2), "%")
+            
+        context = {
+            "Initialcust": Initialcust,
+            "Presentcust": Presentcust,
+            "churn_rate": round(churn_rate, 2),
+        }
+            
+    return render(request, "myapp/cal.html", context)
+# Create your views here.
+# Create your views here.
+
+cal.html
+<html>
+    <head>
+        <title>
+            ChurnCalculator
+        </title>
+    </head>
+    <body>
+        <h1>Sanjana Singh (26008903)</h1>
+        <form method="POST">
+            {%csrf_token%}
+            <label>Initial Customer</label>
+            <input type="number" name="Initialcust" value="{{Initialcust}}"><br><br>
+            <label>Current Customer</label>
+            <input type="number" name="Presentcust" value="{{Presentcust}}"><br><br>
+            <input type="submit" value="calculate">
+            <input type="reset"><br><br>
+            <label>Churn_Rate:{{churn_rate}}%</label>
+        </form>
+    </body>
+</html>
+....
 
 
 ## OUTPUT
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-08 at 10 13 20 (1)" src="https://github.com/user-attachments/assets/ea3b02c9-b9dc-425b-89ac-29bd7ccc9d4d" />
 
+![alt text](<Screenshot (27).png>)
 
 
 ## RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
-
-
